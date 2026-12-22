@@ -9,11 +9,11 @@ permissions:
 
 jobs:
   release:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - run: swift test
       - run: VERSION="${GITHUB_REF_NAME#v}" ./build.sh --universal
-      - run: gh release create "$GITHUB_REF_NAME" build/Daybreak-*.zip --generate-notes
+      - run: gh release create "$GITHUB_REF_NAME" build/Daybreak-*.zip --title "Daybreak ${GITHUB_REF_NAME#v}" --notes-file docs/release-notes.md
         env:
           GH_TOKEN: ${{ github.token }}
