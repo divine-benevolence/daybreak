@@ -51,13 +51,15 @@ claude auth login
 
 Sign in with your Claude subscription, not an API key. `claude auth status` should then say `"loggedIn": true`. The Claude desktop app has its own sign-in, which doesn't count here.
 
-**2. Get Apple's Command Line Tools,** if you don't have them. You don't need Xcode.
+**2. Get Daybreak.** Download the zip from the [latest release](https://github.com/divine-benevolence/daybreak/releases/latest), open it and move Daybreak to your Applications folder. It runs on Apple silicon and Intel.
 
-```bash
-xcode-select --install
-```
+**3. Open it.** macOS blocks it the first time, because Apple hasn't checked this app. Go to System Settings > Privacy & Security, scroll down and click **Open Anyway**.
 
-**3. Build Daybreak and open it.**
+Look for the icon in the menu bar.
+
+### Or build it yourself
+
+macOS doesn't block an app that you build on your own Mac. You need Apple's Command Line Tools (`xcode-select --install`), but not Xcode.
 
 ```bash
 git clone https://github.com/divine-benevolence/daybreak.git
@@ -65,7 +67,7 @@ cd daybreak
 ./build.sh --install
 ```
 
-This puts Daybreak in the Applications folder inside your home folder. Look for its icon in the menu bar.
+This puts Daybreak in the Applications folder inside your home folder.
 
 ## Set up
 
@@ -75,9 +77,9 @@ This puts Daybreak in the Applications folder inside your home folder. Look for 
 4. Choose your icons, and what shows next to them: the percentage, the time to the reset, or nothing.
 5. Turn on **Open at login** if you want Daybreak to be there every day.
 
-**To update,** run `git pull` and `./build.sh --install` again.
+**To update,** quit Daybreak and replace it with the one from the latest release. If you built it, run `git pull` and `./build.sh --install` again.
 
-**To remove it,** turn off **Open at login**, quit Daybreak and delete it from `~/Applications`. To delete what it saved as well:
+**To remove it,** turn off **Open at login**, quit Daybreak and delete it from your Applications folder. To delete what it saved as well:
 
 ```bash
 defaults delete io.github.divine-benevolence.daybreak
@@ -142,7 +144,6 @@ For anything else, run `./diagnose.sh`. It shows what Claude Code answers and le
 
 - **Codex and other AI tools,** next to Claude in the same panel
 - **Windows support**
-- A ready-made download, so you don't have to build it
 
 Have an idea? [Open an issue](https://github.com/divine-benevolence/daybreak/issues).
 
