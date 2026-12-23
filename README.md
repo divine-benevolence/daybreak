@@ -51,9 +51,16 @@ claude auth login
 
 Sign in with your Claude subscription, not an API key. `claude auth status` should then say `"loggedIn": true`. The Claude desktop app has its own sign-in, which doesn't count here.
 
-**2. Get Daybreak.** Download the zip from the [latest release](https://github.com/divine-benevolence/daybreak/releases/latest), open it and move Daybreak to your Applications folder. It runs on Apple silicon and Intel.
+**2. Get Daybreak.** With [Homebrew](https://brew.sh):
 
-**3. Open it.** macOS blocks it the first time, because Apple hasn't checked this app. Go to System Settings > Privacy & Security, scroll down and click **Open Anyway**.
+```bash
+brew tap divine-benevolence/daybreak https://github.com/divine-benevolence/daybreak
+brew install --cask divine-benevolence/daybreak/daybreak
+```
+
+Or download the zip from the [latest release](https://github.com/divine-benevolence/daybreak/releases/latest), open it and move Daybreak to your Applications folder. It runs on Apple silicon and Intel.
+
+**3. Open it.** macOS blocks it the first time, because Apple hasn't checked this app. Go to System Settings > Privacy & Security, scroll down and click **Open Anyway**. This happens whether you used Homebrew or the zip.
 
 Look for the icon in the menu bar.
 
@@ -77,9 +84,9 @@ This puts Daybreak in the Applications folder inside your home folder.
 4. Choose your icons, and what shows next to them: the percentage, the time to the reset, or nothing.
 5. Turn on **Open at login** if you want Daybreak to be there every day.
 
-**To update,** quit Daybreak and replace it with the one from the latest release. If you built it, run `git pull` and `./build.sh --install` again.
+**To update,** run `brew upgrade --cask daybreak` if you used Homebrew. Otherwise, quit Daybreak and replace it with the one from the latest release. If you built it, run `git pull` and `./build.sh --install` again.
 
-**To remove it,** turn off **Open at login**, quit Daybreak and delete it from your Applications folder. To delete what it saved as well:
+**To remove it,** turn off **Open at login**, quit Daybreak and delete it from your Applications folder. With Homebrew, `brew uninstall --cask daybreak` does that, and `brew uninstall --zap --cask daybreak` also deletes what it saved. Otherwise, to delete what it saved as well:
 
 ```bash
 defaults delete io.github.divine-benevolence.daybreak

@@ -4,6 +4,15 @@ Your Claude usage in the Mac menu bar, and a ping the moment your limit resets. 
 
 **Install**
 
+With [Homebrew](https://brew.sh):
+
+```bash
+brew tap divine-benevolence/daybreak https://github.com/divine-benevolence/daybreak
+brew install --cask divine-benevolence/daybreak/daybreak
+```
+
+Then open Daybreak and follow step 3 below. Or by hand:
+
 1. Download the Daybreak zip below, open it and move Daybreak to your Applications folder.
 2. Open Daybreak. macOS blocks it, because Apple hasn't checked this app.
 3. Go to System Settings > Privacy & Security, scroll down and click **Open Anyway**. You do this once for each version you download.
