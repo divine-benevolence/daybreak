@@ -17,3 +17,16 @@ jobs:
       - run: gh release create "$GITHUB_REF_NAME" build/Daybreak-*.zip --title "Daybreak ${GITHUB_REF_NAME#v}" --notes-file docs/release-notes.md
         env:
           GH_TOKEN: ${{ github.token }}
+      # Point the Homebrew cask (Casks/daybreak.rb) at the new zip.
+      - name: Update the Homebrew cask
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          SHA=$(shasum -a 256 "build/Daybreak-$VERSION.zip" | cut -d' ' -f1)
+          git fetch origin main
+          git checkout -B main origin/main
+          sed -i '' -E "s/^  version \".*\"/  version \"$VERSION\"/; s/^  sha256 \".*\"/  sha256 \"$SHA\"/" Casks/daybreak.rb
+          if git diff --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update the Homebrew cask to $VERSION"
+          git push origin main
